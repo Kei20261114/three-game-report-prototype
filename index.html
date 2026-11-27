@@ -109,7 +109,7 @@ td .tx{color:#0f6e62}
 /* change marking */
 .mk{display:none}
 body.marks .mk{display:block}
-body.marks span.mk,body.marks em.mk{display:inline}
+body.marks span.mk,body.marks em.mk,body.marks small.mk{display:inline}
 body.marks .chg{color:#d4202c !important}
 body.marks .chgb{border-color:#d4202c !important}
 body.marks .chgb .ms-btn{border-color:#d4202c}
@@ -122,11 +122,11 @@ body.marks .tot em{color:#303133}
 .hidchg li{margin:4px 0}
 </style>
 </head>
-<body class="marks">
+<body>
 <div class="topbar">
   <div><b>当前时间: <span id="clock"></span> +08:00</b><span class="badge">QA环境</span></div>
   <div style="display:flex;align-items:center;gap:18px">
-    <label class="switch" title="打开后，新增/变更的内容显示为红色，并显示改动说明"><input type="checkbox" id="markSw" checked><span class="knob"></span><span>标记改动</span></label>
+    <label class="switch" title="打开后，新增/变更的内容显示为红色，并显示改动说明"><input type="checkbox" id="markSw"><span class="knob"></span><span>标记改动</span></label>
     <span>简体中文</span><span>cs_kei</span>
   </div>
 </div>
@@ -153,6 +153,7 @@ body.marks .tot em{color:#303133}
       <div class="card">
         <div class="row" id="fRow1"></div>
         <div class="row" style="margin-top:10px" id="fRow2"></div>
+        <div class="row" style="margin-top:10px;align-items:flex-start" id="fRow3"></div>
         <div class="row" style="margin-top:12px;justify-content:space-between;align-items:center">
           <div class="seg" id="quick"></div>
           <span class="mk chg" style="font-size:12px">筛选条件与结果展示设置按账号自动记忆，下次进入自动恢复；点「重置」恢复默认</span>
@@ -274,10 +275,10 @@ const pick=a=>a[Math.floor(R()*a.length)];
 function wpick(a,wf){let s=0;for(const x of a)s+=wf(x);let r=R()*s;for(const x of a){r-=wf(x);if(r<=0)return x;}return a[a.length-1];}
 const ALNUM='abcdefghijkmnpqrstuvwxyz0123456789';
 const MEMBERS=[];
-for(let i=0;i<40;i++){let s='';for(let k=0;k<5;k++)s+=ALNUM[Math.floor(R()*ALNUM.length)];
+for(let i=0;i<120;i++){let s='';for(let k=0;k<5;k++)s+=ALNUM[Math.floor(R()*ALNUM.length)];
   const lv=wpick(LEVELS,l=>Math.max(0.4,8-+l.v));
   const onl=R()<0.72;
-  MEMBERS.push({id:String(100001+i),name:'Player'+pad(i+1)+s,level:lv.v,test:i>=37,w:0.3+R()*3,channel:onl?'0':'1',outlet:onl?'0':pick(OUTLETS.slice(1)).v,device:pick(DEVICES)});}
+  MEMBERS.push({id:String(100001+i),name:'Player'+pad(i+1)+s,level:lv.v,test:i>=114,w:0.3+R()*3,channel:onl?'0':'1',outlet:onl?'0':pick(OUTLETS.slice(1)).v,device:pick(DEVICES)});}
 const NOW=Date.now();
 const TODAY0=dayStart(NOW);
 const ORDERS=[];
@@ -285,7 +286,7 @@ const ORDERS=[];
   const days=62;let ono=647978700000000000n;
   for(let d=days;d>=0;d--){
     const base=TODAY0-d*DAY;const wk=parts(base).wd;
-    let n=Math.round(70+R()*70+(wk>=4?35:0));
+    let n=Math.round(170+R()*130+(wk>=4?70:0));
     if(d===0){const frac=Math.min(1,(NOW-base)/DAY);n=Math.round(n*frac);}
     for(let i=0;i<n;i++){
       let hr=wpick([...Array(24).keys()],h=>h<6?0.4:h<12?0.8:h<18?1.2:1.8);
@@ -294,13 +295,13 @@ const ORDERS=[];
       const m=wpick(MEMBERS,x=>x.w);const g=wpick(G,x=>x.w);
       let bet,pay;const live=g.cat==='LIVE';
       if(live){bet=pick([50,100,200,500,1000,2000,5000]);const r=R();pay=r<0.47?bet*2:r<0.51?bet:0;}
-      else if(g.cat==='BY'){bet=pick([10,30,60,100,300,600]);const r=R();pay=r<0.55?0:r<0.95?bet*(0.3+R()*2.2):bet*(3+R()*12);}
+      else if(g.cat==='BY'){bet=pick([10,30,60,100,300,600]);const r=R();pay=r<0.55?0:r<0.95?bet*(0.5+R()*2):bet*(2+R()*6);}
       else if(g.cat==='QP'){bet=pick([20,50,100,200]);pay=R()<0.48?bet*1.95:0;}
-      else{bet=pick([1,2,5,10,20,50,100,200,500]);const r=R();pay=r<0.58?0:r<0.9?bet*(0.2+R()*2.6):r<0.99?bet*(3+R()*15):bet*(20+R()*120);}
+      else{bet=pick([1,2,5,10,20,50,100,200,500]);const r=R();pay=r<0.6?0:r<0.92?bet*(0.1+R()*1.5):r<0.99?bet*(2+R()*8):bet*(10+R()*30);}
       pay=Math.round(pay*100)/100;
       const valid=live&&pay===bet?0:bet;
       let jp=0,jpc=0;
-      if(g.ft==='JILI'&&g.cat==='DZ'){jpc=Math.round(bet*0.005*100)/100;if(R()<0.004)jp=Math.round((800+R()*30000)*100)/100;}
+      if(g.ft==='JILI'&&g.cat==='DZ'){jpc=Math.round(bet*0.005*100)/100;if(R()<0.0006)jp=Math.round((500+R()*7500)*100)/100;}
       let flag='1';const rr=R();
       if(NOW-t<3*3600e3&&rr<0.25)flag='0';else if(rr<0.015)flag='-1';
       const st=flag==='1'?t+(live?40e3+Math.floor(R()*30e3):1000+Math.floor(R()*4000)):null;
@@ -356,9 +357,9 @@ const DEF_MET=['users','games','cnt','bet','valid','pay','payjp','jp','win','pm'
 const MONEY=new Set(['bet','valid','pay','payjp','jp','win','ggr','avgUser','avgBet','maxBet','maxPay']);
 const PCTM=new Set(['pm','rtp','share','ggrShare']);
 const INTM=new Set(['users','games','cnt','rounds','jpCnt','jpUsers']);
-const KEY='tgr_proto_state_v1';
+const KEY='tgr_proto_state_v2';
 function defaults(){return{f:{channels:[],outlets:[],cats:[],fts:[],fcs:[],games:[],flags:[],levels:[],members:'',timeType:'settle',quick:'today',start:null,end:null,test:false},
- c:{gran:'day',dimOrder:['cat','ft','fc','game','mid','lvl'],dims:['cat','ft','fc'],metOrder:METS.map(m=>m[0]),mets:DEF_MET.slice(),open:true},
+ c:{gran:'day',dimOrder:['cat','ft','fc','game','mid','lvl'],dims:['cat','ft','fc','lvl'],metOrder:METS.map(m=>m[0]),mets:DEF_MET.slice(),open:true},
  s:{key:null,dir:null,size:20}};}
 function quickRange(q){const t0=TODAY0;const p=parts(NOW);
   if(q==='today')return[t0,t0+DAY-60e3];
@@ -390,10 +391,11 @@ const msFc=MS(box(r1,'改为多选',1),{ph:'选择游戏',options:fcOpts,search:
 const msGame=MS(box(r1,'新增，可搜索、多选',1),{ph:'游戏名称',options:gameOpts,search:1,wide:1,cls:'chg'});
 const msFlag=MS(box(r1,'改为多选',1),{ph:'全部结算状态',options:()=>FLAGS.map(x=>({v:x.v,l:x.l}))});
 // time
-const tBox=box(r1,'改为精确到分钟（原：仅日期）',1);tBox.innerHTML=`<div style="display:flex;align-items:center;gap:6px"><input type="datetime-local" class="ctl chg" id="tStart" step="60"><span>~</span><input type="datetime-local" class="ctl chg" id="tEnd" step="60"></div>`;
-const tC=document.createElement('label');tC.style.cssText='display:flex;align-items:center;gap:6px;height:32px';tC.innerHTML='<input type="checkbox" id="fTest"> 过滤测试用户';r1.appendChild(tC);
-const bS=document.createElement('button');bS.className='btn p';bS.textContent='搜索';r1.appendChild(bS);
-const bR=document.createElement('button');bR.className='btn chg chgb';bR.textContent='重置';r1.appendChild(bR);
+const r3=$('#fRow3');
+const tBox=box(r3,'改为精确到分钟（原：仅日期）',1);tBox.innerHTML=`<div style="display:flex;align-items:center;gap:6px"><input type="datetime-local" class="ctl chg" id="tStart" step="60"><span>~</span><input type="datetime-local" class="ctl chg" id="tEnd" step="60"></div>`;
+const tC=document.createElement('label');tC.style.cssText='display:flex;align-items:center;gap:6px;height:32px';tC.innerHTML='<input type="checkbox" id="fTest"> 过滤测试用户';r3.appendChild(tC);
+const bS=document.createElement('button');bS.className='btn p';bS.textContent='搜索';r3.appendChild(bS);
+const bR=document.createElement('button');bR.className='btn chg chgb';bR.textContent='重置';r3.appendChild(bR);
 // row2 new
 const memBox=box(r2,'新增，支持精确及批量查询（换行或逗号分隔）',1);memBox.innerHTML='<textarea class="ctl chg" id="fMem" rows="1" style="width:300px;height:32px;padding-top:6px;resize:vertical" placeholder="会员ID / 会员名"></textarea>';
 const msLvl=MS(box(r2,'新增，可多选；沿用现有会员等级逻辑',1),{ph:'全部会员等级',options:()=>LEVELS.map(x=>({v:x.v,l:x.l})),cls:'chg'});
@@ -511,8 +513,8 @@ $('#pager').addEventListener('change',e=>{if(e.target.id==='pgSize'){ST.s.size=+
 function renderCfg(){
   const c=ST.c;
   $('#granChips').innerHTML=GRANS.map(([k,l])=>`<span class="chip chg${c.gran===k?' on':''}" data-g="${k}">${c.gran===k?'●':'○'} ${l}</span>`).join('')+'<span class="hint" style="align-self:center">单选；默认「日」与现有一致</span>';
-  $('#dimChips').innerHTML=c.dimOrder.map(d=>`<span class="chip chg${c.dims.includes(d)?' on':''}" draggable="true" data-d="${d}"><span class="g">⋮⋮</span>${c.dims.includes(d)?'☑':'☐'} ${DIMS[d].l}${DIMS[d].req?` <small class="mk" style="display:inline">需求中称：${DIMS[d].req}</small>`:''}${d==='mid'?' <small>（同时显示会员名）</small>':''}</span>`).join('');
-  $('#metChips').innerHTML=c.metOrder.map(m=>{const x=METL[m];return `<span class="chip chg${c.mets.includes(m)?' on':''}" draggable="true" data-m="${m}" title="${esc(x[3])}"><span class="g">⋮⋮</span>${c.mets.includes(m)?'☑':'☐'} ${esc(x[1])}${x[3]&&!x[2]?` <small class="mk" style="display:inline">${esc(x[3])}</small>`:''}</span>`;}).join('');
+  $('#dimChips').innerHTML=c.dimOrder.map(d=>`<span class="chip chg${c.dims.includes(d)?' on':''}" draggable="true" data-d="${d}"><span class="g">⋮⋮</span>${c.dims.includes(d)?'☑':'☐'} ${DIMS[d].l}${DIMS[d].req?` <small class="mk">需求中称：${DIMS[d].req}</small>`:''}${d==='mid'?' <small>（同时显示会员名）</small>':''}</span>`).join('');
+  $('#metChips').innerHTML=c.metOrder.map(m=>{const x=METL[m];return `<span class="chip chg${c.mets.includes(m)?' on':''}" draggable="true" data-m="${m}" title="${esc(x[3])}"><span class="g">⋮⋮</span>${c.mets.includes(m)?'☑':'☐'} ${esc(x[1])}${x[3]&&!x[2]?` <small class="mk">${esc(x[3])}</small>`:''}</span>`;}).join('');
   const dl=c.dimOrder.filter(d=>c.dims.includes(d)).map(d=>DIMS[d].l);
   $('#cfgSum').textContent=`— ${GRANS.find(g=>g[0]===c.gran)[1]}${dl.length?' / '+dl.join(' + '):''}，${c.mets.length} 个指标`;
   $('#cfgBody').style.display=c.open?'flex':'none';$('#cfgArrow').textContent=c.open?'收起 ▲':'展开 ▼';
@@ -533,6 +535,8 @@ function afterCfg(){renderCfg();PAGE=1;if(APPLIED){aggregate();renderTable();}sa
 function doSearch(){readFilterUI();const f=ST.f;
   if(f.start==null||f.end==null){toast('请选择时间范围',1);return;}
   if(f.end<f.start){toast('结束时间不能早于开始时间',1);return;}
+  if(f.levels.length&&!ST.c.dims.includes('lvl')){ST.c.dims.push('lvl');renderCfg();toast('已按会员等级筛选，报表自动增加「会员等级」列');}
+  if(parseMembers(f.members).length&&!ST.c.dims.includes('mid')){ST.c.dims.push('mid');renderCfg();toast('已按会员筛选，报表自动增加「会员ID / 会员名」列');}
   APPLIED=JSON.parse(JSON.stringify(f));APPLIED._mem=parseMembers(f.members);PAGE=1;aggregate();renderTable();save();}
 bS.onclick=doSearch;
 bR.onclick=()=>{store.del(KEY);ST=defaults();const r=quickRange('today');ST.f.start=r[0];ST.f.end=r[1];loadFilterUI();renderCfg();doSearch();toast('已恢复默认设置');};
@@ -629,8 +633,8 @@ $('#tabR').onclick=()=>showView('report');$('#tabD').onclick=()=>DST&&showView('
 window.addEventListener('popstate',()=>showView(location.hash==='#detail'&&DST?'detail':'report'));
 
 /* ========== marks / clock / init ========== */
-const sw=$('#markSw');const mk=store.get('tgr_proto_marks');if(mk===false){sw.checked=false;}
-function applyMarks(){document.body.classList.toggle('marks',sw.checked);store.set('tgr_proto_marks',sw.checked);}
+const sw=$('#markSw');const mk=store.get('tgr_proto_marks_v2');sw.checked=mk===true;
+function applyMarks(){document.body.classList.toggle('marks',sw.checked);store.set('tgr_proto_marks_v2',sw.checked);}
 sw.onchange=applyMarks;applyMarks();
 function tick(){$('#clock').textContent=fmtDT(Date.now(),1).replace(/-/g,'/');}tick();setInterval(tick,1000);
 loadFilterUI();renderCfg();doSearch();
