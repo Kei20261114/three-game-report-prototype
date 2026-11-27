@@ -92,7 +92,6 @@ table.t th .ic.a{color:#0f6e62}
 table.t td{padding:11px 8px;border-right:1px solid #ebeef5;border-bottom:1px solid #ebeef5;text-align:center;white-space:nowrap}
 table.t tbody tr:hover td{background:#f5f7fa}
 table.t tr.sum td{background:#fafafa;font-weight:600}
-td.neg{color:#e5242b}
 td .lk{color:#0f6e62;cursor:pointer;text-decoration:underline}
 td .tx{color:#0f6e62}
 .ops-c{line-height:20px}
@@ -122,11 +121,11 @@ body.marks .tot em{color:#303133}
 .hidchg li{margin:4px 0}
 </style>
 </head>
-<body>
+<body class="marks">
 <div class="topbar">
   <div><b>当前时间: <span id="clock"></span> +08:00</b><span class="badge">QA环境</span></div>
   <div style="display:flex;align-items:center;gap:18px">
-    <label class="switch" title="打开后，新增/变更的内容显示为红色，并显示改动说明"><input type="checkbox" id="markSw"><span class="knob"></span><span>标记改动</span></label>
+    <label class="switch" title="打开后，新增/变更的内容显示为红色，并显示改动说明"><input type="checkbox" id="markSw" checked><span class="knob"></span><span>标记改动</span></label>
     <span>简体中文</span><span>cs_kei</span>
   </div>
 </div>
@@ -631,8 +630,8 @@ $('#tabR').onclick=()=>showView('report');$('#tabD').onclick=()=>DST&&showView('
 window.addEventListener('popstate',()=>showView(location.hash==='#detail'&&DST?'detail':'report'));
 
 /* ========== marks / clock / init ========== */
-const sw=$('#markSw');const mk=store.get('tgr_proto_marks_v2');sw.checked=mk===true;
-function applyMarks(){document.body.classList.toggle('marks',sw.checked);store.set('tgr_proto_marks_v2',sw.checked);}
+const sw=$('#markSw');const mk=store.get('tgr_proto_marks_v3');sw.checked=mk!==false;
+function applyMarks(){document.body.classList.toggle('marks',sw.checked);store.set('tgr_proto_marks_v3',sw.checked);}
 sw.onchange=applyMarks;applyMarks();
 function tick(){$('#clock').textContent=fmtDT(Date.now(),1).replace(/-/g,'/');}tick();setInterval(tick,1000);
 loadFilterUI();renderCfg();doSearch();
