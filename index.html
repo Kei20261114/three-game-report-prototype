@@ -357,9 +357,9 @@ const DEF_MET=['users','games','cnt','bet','valid','pay','payjp','jp','win','pm'
 const MONEY=new Set(['bet','valid','pay','payjp','jp','win','ggr','avgUser','avgBet','maxBet','maxPay']);
 const PCTM=new Set(['pm','rtp','share','ggrShare']);
 const INTM=new Set(['users','games','cnt','rounds','jpCnt','jpUsers']);
-const KEY='tgr_proto_state_v2';
+const KEY='tgr_proto_state_v3';
 function defaults(){return{f:{channels:[],outlets:[],cats:[],fts:[],fcs:[],games:[],flags:[],levels:[],members:'',timeType:'settle',quick:'today',start:null,end:null,test:false},
- c:{gran:'day',dimOrder:['cat','ft','fc','game','mid','lvl'],dims:['cat','ft','fc','lvl'],metOrder:METS.map(m=>m[0]),mets:DEF_MET.slice(),open:true},
+ c:{gran:'day',dimOrder:['cat','ft','fc','game','mid','lvl'],dims:['cat','ft','fc'],metOrder:METS.map(m=>m[0]),mets:DEF_MET.slice(),open:true},
  s:{key:null,dir:null,size:20}};}
 function quickRange(q){const t0=TODAY0;const p=parts(NOW);
   if(q==='today')return[t0,t0+DAY-60e3];
@@ -535,8 +535,6 @@ function afterCfg(){renderCfg();PAGE=1;if(APPLIED){aggregate();renderTable();}sa
 function doSearch(){readFilterUI();const f=ST.f;
   if(f.start==null||f.end==null){toast('请选择时间范围',1);return;}
   if(f.end<f.start){toast('结束时间不能早于开始时间',1);return;}
-  if(f.levels.length&&!ST.c.dims.includes('lvl')){ST.c.dims.push('lvl');renderCfg();toast('已按会员等级筛选，报表自动增加「会员等级」列');}
-  if(parseMembers(f.members).length&&!ST.c.dims.includes('mid')){ST.c.dims.push('mid');renderCfg();toast('已按会员筛选，报表自动增加「会员ID / 会员名」列');}
   APPLIED=JSON.parse(JSON.stringify(f));APPLIED._mem=parseMembers(f.members);PAGE=1;aggregate();renderTable();save();}
 bS.onclick=doSearch;
 bR.onclick=()=>{store.del(KEY);ST=defaults();const r=quickRange('today');ST.f.start=r[0];ST.f.end=r[1];loadFilterUI();renderCfg();doSearch();toast('已恢复默认设置');};
