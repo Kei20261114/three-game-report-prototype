@@ -1,0 +1,238 @@
+<p>测试</p>
+line2<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>三方游戏报表(新) 改版原型</title>
+<style>
+body{margin:0;background:#f0f2f5;font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;color:#303133;font-size:13px}
+a{color:#0f6e62}a:hover{color:#0a5148}
+.chg{color:#d4202c !important}
+.chgbox{border-color:#d4202c !important}
+.sel{height:34px;box-sizing:border-box;border:1px solid #dcdfe6;border-radius:4px;background:#fff;padding:0 10px;display:flex;align-items:center;justify-content:space-between;gap:8px;color:#606266;font-size:13px;min-width:140px}
+.note{display:block;font-size:11px;color:#d4202c;margin-top:3px}
+.old{display:block;font-size:10px;color:#8a8f99;font-weight:400}
+.tag{display:inline-block;font-size:11px;line-height:16px;padding:0 5px;border:1px solid #d4202c;color:#d4202c;border-radius:3px;margin-left:4px}
+.btn{height:34px;box-sizing:border-box;padding:0 16px;border-radius:4px;border:1px solid #dcdfe6;background:#fff;color:#606266;font-size:13px;font-family:inherit;cursor:pointer}
+.btnp{background:#0f6e62;border-color:#0f6e62;color:#fff}
+.btnr{background:#fff;border-color:#d4202c;color:#d4202c}
+.card{background:#fff;border-radius:4px;border:1px solid #ebeef5;padding:16px 18px}
+.ttl{font-size:14px;font-weight:600;margin:0 0 12px 0}
+table.t{border-collapse:collapse;width:100%;min-width:1600px;font-size:12px}
+table.t th{background:#f5f7fa;color:#606266;font-weight:500;padding:12px 8px;border:1px solid #ebeef5;white-space:nowrap}
+table.t td{padding:14px 8px;border:1px solid #ebeef5;text-align:center;white-space:nowrap}
+.srt{font-size:11px;margin-left:3px;color:#d4202c}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:0 10px;border:1px solid #d4202c;border-radius:4px;background:#fff;font-size:12px;color:#d4202c}
+.chipon{background:#fff0f0}
+.grip{color:#d4202c;opacity:.6;font-size:12px;letter-spacing:-2px}
+</style>
+</head>
+<body>
+
+<div style="display: flex; flex-direction: column; min-height: 1900px">
+  <div style="background: #17505e; color: #fff; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; height: 52px; flex-wrap: wrap; gap: 12px">
+    <div style="display: flex; align-items: center; gap: 12px; font-weight: 600">当前时间: 2026/11/26 18:02:55 +08:00 <span style="background: #e58a1f; border-radius: 4px; padding: 2px 8px; font-size: 12px">QA环境</span></div>
+    <div style="display: flex; gap: 20px; font-size: 13px"><span>简体中文</span><span>cs_kei</span></div>
+  </div>
+  <div style="display: flex; flex-wrap: wrap; flex: 1">
+    <nav style="flex: 1 1 190px; max-width: 200px; background: #fff; border-right: 1px solid #ebeef5; padding: 10px 0; font-size: 13px">
+      <div style="padding: 10px 18px; font-weight: 600">数据报表</div>
+      <div style="padding: 9px 26px; color: #606266">会员报表</div>
+      <div style="padding: 9px 26px; background: #0f6e62; color: #fff">三方游戏报表(新)</div>
+      <div style="padding: 9px 26px; color: #606266">三方游戏统计(e-game)</div>
+      <div style="padding: 9px 26px; color: #606266">三方游戏统计(ng)</div>
+      <div style="padding: 9px 26px; color: #606266">投注站统计</div>
+      <div style="padding: 9px 26px; color: #606266">报表下载</div>
+    </nav>
+    <main style="flex: 999 1 560px; min-width: 0; padding: 14px 18px 40px; display: flex; flex-direction: column; gap: 14px">
+      <div style="color: #606266">位置 › 数据报表 › 三方游戏报表(新)</div>
+
+      <div class="card" style="display: flex; flex-wrap: wrap; gap: 18px; align-items: center; border-color: #f3c7ca; background: #fffafa">
+        <strong>原型图例</strong>
+        <span>黑色 = 现有，不变（字段名称全部沿用现有）</span>
+        <span class="chg">红色 = 新增 / 变更</span>
+        <span class="chg">全局：金额由 3 位小数改为 2 位小数；分母为 0 显示「—」</span>
+      </div>
+
+      <section class="card">
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-start">
+          <div><div class="sel chgbox"><span>所有渠道</span><span>▾</span></div><span class="note">改为多选</span></div>
+          <div><div class="sel chgbox"><span>所有投注站</span><span>▾</span></div><span class="note">改为多选</span></div>
+          <div><div class="sel chgbox"><span>分类选择</span><span>▾</span></div><span class="note">改为多选</span></div>
+          <div><div class="sel chgbox"><span>平台选择</span><span>▾</span></div><span class="note">改为多选</span></div>
+          <div><div class="sel"><span>选择游戏</span><span>▾</span></div></div>
+          <div><div class="sel chgbox" style="min-width: 170px"><span class="chg">游戏名称（可搜索）</span><span class="chg">⌕</span></div><span class="note">新增，可多选</span></div>
+          <div><div class="sel chgbox"><span>全部结算状态</span><span>▾</span></div><span class="note">改为多选</span></div>
+          <div><div class="sel chgbox" style="min-width: 330px"><span>▦</span><span class="chg">2026-11-26 00:00</span><span>~</span><span class="chg">2026-11-26 23:59</span></div><span class="note">改为精确到分钟（原：仅日期）</span></div>
+          <label style="display: flex; align-items: center; gap: 6px; height: 34px"><input type="checkbox"> 过滤测试用户</label>
+          <button class="btn btnp" type="button">搜索</button>
+          <button class="btn btnr" type="button">重置</button>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; align-items: flex-start">
+          <div style="flex: 0 1 320px"><textarea aria-label="会员ID或会员账号" class="chgbox" style="width: 100%; box-sizing: border-box; height: 34px; border: 1px solid #dcdfe6; border-radius: 4px; padding: 7px 10px; font-family: inherit; font-size: 12px; resize: none; color: #d4202c" placeholder="会员ID / 会员账号"></textarea><span class="note">新增，支持精确及批量查询</span></div>
+          <div><div class="sel chgbox"><span class="chg">全部会员等级</span><span class="chg">▾</span></div><span class="note">新增，可多选；沿用现有会员等级逻辑</span></div>
+          <div><div class="sel chgbox"><span class="chg">结算时间</span><span class="chg">▾</span></div><span class="note">新增「时间类型」：结算时间 / 下注时间</span></div>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; align-items: center; justify-content: space-between">
+          <div style="display: flex">
+            <button class="btn" type="button" style="border-radius: 4px 0 0 4px">今日报表</button><button class="btn" type="button" style="border-radius: 0; margin-left: -1px">昨日报表</button><button class="btn" type="button" style="border-radius: 0; margin-left: -1px">本周报表</button><button class="btn" type="button" style="border-radius: 0; margin-left: -1px">本月报表</button><button class="btn" type="button" style="border-radius: 0 4px 4px 0; margin-left: -1px">上月报表</button>
+          </div>
+          <span class="chg" style="font-size: 12px">筛选条件与结果展示设置按账号自动记忆，下次进入页面自动恢复；点「重置」恢复默认</span>
+        </div>
+        <div class="chg" style="margin-top: 10px; font-size: 12px">规则：不同条件之间为「且」，同一条件内多选为「或」；分类 → 平台 → 产商 → 游戏名称 联动</div>
+      </section>
+
+      <section class="card chgbox" style="border-color: #d4202c">
+        <h2 class="ttl chg">结果展示<span class="tag">整块新增</span></h2>
+        <div style="display: flex; flex-direction: column; gap: 14px" class="chg">
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <span style="width: 84px">时间粒度</span>
+            <span class="chip">不按时间</span><span class="chip">月</span><span class="chip">周</span><span class="chip chipon">● 日</span><span class="chip">小时</span><span class="chip">分钟</span>
+            <span style="font-size: 11px">单选；默认「日」与现有一致</span>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <span style="width: 84px">统计维度</span>
+            <span class="chip chipon"><span class="grip">⋮⋮</span>☑ 一级分类</span>
+            <span class="chip chipon"><span class="grip">⋮⋮</span>☑ 游戏供应商</span>
+            <span class="chip chipon"><span class="grip">⋮⋮</span>☑ 产商游戏</span>
+            <span class="chip"><span class="grip">⋮⋮</span>☐ 游戏名称</span>
+            <span class="chip"><span class="grip">⋮⋮</span>☐ 会员ID</span>
+            <span class="chip"><span class="grip">⋮⋮</span>☐ 会员等级</span>
+            <span style="font-size: 11px">可多选、拖动排序；默认勾选与现有报表一致</span>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-start">
+            <span style="width: 84px; padding-top: 6px">数据指标</span>
+            <div style="flex: 1; display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px">
+              <label class="chip chipon" style="padding: 4px 10px; justify-content: flex-start; gap: 6px"><span class="grip">⋮⋮</span><input type="checkbox" checked style="accent-color: #d4202c; margin: 0"><span style="display: flex; flex-direction: column"><span>会员数</span><span class="old">需求中称：下注人数</span></span></label>
+              <label class="chip chipon" style="padding: 4px 10px; justify-content: flex-start; gap: 6px"><span class="grip">⋮⋮</span><input type="checkbox" checked style="accent-color: #d4202c; margin: 0"><span style="display: flex; flex-direction: column"><span>游戏数</span><span class="old">需求未列出，暂保留</span></span></label>
+              <label class="chip chipon" style="padding: 4px 10px; justify-content: flex-start; gap: 6px"><span class="grip">⋮⋮</span><input type="checkbox" checked style="accent-color: #d4202c; margin: 0"><span style="display: flex; flex-direction: column"><span>笔数</span><span class="old">需求中称：下注次数</span></span></label>
+              <label class="chip chipon" style="padding: 4px 10px; justify-content: flex-start; gap: 6px"><span class="grip">⋮⋮</span><input type="checkbox" checked style="accent-color: #d4202c; margin: 0"><span style="display: flex; flex-direction: column"><span>下注总额</span><span class="old">需求中称：投注额</span></span></label>
+              <label class="chip chipon" style="padding: 4px 10px; justify-content: flex-start; gap: 6px"><span class="grip">⋮⋮</span><input type="checkbox" checked style="accent-color: #d4202c; margin: 0"><span style="display: flex; flex-direction: column"><span>有效投注总额</span><span class="old">需求中称：有效投注额</span></span></label>
+              <label class="chip chipon" style="padding: 4px 10px; justify-content: flex-start; gap: 6px"><span class="grip">⋮⋮</span><input type="checkbox" checked style="accent-color: #d4202c; margin: 0"><span style="display: flex; flex-direction: column"><span>总派彩</span><span class="old">需求中称：派彩额(不含JP)</span></span></label>
+              <label class="chip chipon" style="padding: 4px 10px; justify-content: flex-start; gap: 6px"><span class="grip">⋮⋮</span><input type="checkbox" checked style="accent-color: #d4202c; margin: 0"><span style="display: flex; flex-direction: column"><span>总派彩(含JP)</span><span class="old">需求中称：派彩额(含JP)</span></span></label>
+              <label class="chip chipon" style="padding: 4px 10px; justify-content: flex-start; gap: 6px"><span class="grip">⋮⋮</span><input type="checkbox" checked style="accent-color: #d4202c; margin: 0"><span style="display: flex; flex-direction: column"><span>总奖池</span><span class="old">需求中称：Jackpot Win</span></span></label>
+              <label class="chip chipon" style="padding: 4px 10px; justify-content: flex-start; gap: 6px"><span class="grip">⋮⋮</span><input type="checkbox" checked style="accent-color: #d4202c; margin: 0"><span style="display: flex; flex-direction: column"><span>玩家输赢</span><span class="old">需求中称：会员输赢</span></span></label>
+              <label class="chip chipon" style="padding: 4px 10px; justify-content: flex-start; gap: 6px"><span class="grip">⋮⋮</span><input type="checkbox" checked style="accent-color: #d4202c; margin: 0"><span style="display: flex; flex-direction: column"><span>玩家盈利率</span><span class="old">需求未列出，暂保留</span></span></label>
+              <label class="chip chipon" style="padding: 4px 10px; justify-content: flex-start; gap: 6px"><span class="grip">⋮⋮</span><input type="checkbox" checked style="accent-color: #d4202c; margin: 0"><span style="display: flex; flex-direction: column"><span>GGR</span><span class="old">新增指标</span></span></label>
+              <label class="chip chipon" style="padding: 4px 10px; justify-content: flex-start; gap: 6px"><span class="grip">⋮⋮</span><input type="checkbox" checked style="accent-color: #d4202c; margin: 0"><span style="display: flex; flex-direction: column"><span>RTP</span><span class="old">新增指标</span></span></label>
+              <label class="chip chipon" style="padding: 4px 10px; justify-content: flex-start; gap: 6px"><span class="grip">⋮⋮</span><input type="checkbox" checked style="accent-color: #d4202c; margin: 0"><span style="display: flex; flex-direction: column"><span>投注额占比</span><span class="old">新增指标</span></span></label>
+              <label class="chip" style="padding: 4px 10px; justify-content: flex-start; gap: 6px"><span class="grip">⋮⋮</span><input type="checkbox" style="accent-color: #d4202c; margin: 0"><span style="display: flex; flex-direction: column"><span>下注局数</span><span class="old">新增指标</span></span></label>
+              <label class="chip" style="padding: 4px 10px; justify-content: flex-start; gap: 6px"><span class="grip">⋮⋮</span><input type="checkbox" style="accent-color: #d4202c; margin: 0"><span style="display: flex; flex-direction: column"><span>Jackpot中奖次数</span><span class="old">新增指标</span></span></label>
+              <label class="chip" style="padding: 4px 10px; justify-content: flex-start; gap: 6px"><span class="grip">⋮⋮</span><input type="checkbox" style="accent-color: #d4202c; margin: 0"><span style="display: flex; flex-direction: column"><span>Jackpot中奖人数</span><span class="old">新增指标（去重）</span></span></label>
+              <label class="chip" style="padding: 4px 10px; justify-content: flex-start; gap: 6px"><span class="grip">⋮⋮</span><input type="checkbox" style="accent-color: #d4202c; margin: 0"><span style="display: flex; flex-direction: column"><span>人均投注额</span><span class="old">新增指标</span></span></label>
+              <label class="chip" style="padding: 4px 10px; justify-content: flex-start; gap: 6px"><span class="grip">⋮⋮</span><input type="checkbox" style="accent-color: #d4202c; margin: 0"><span style="display: flex; flex-direction: column"><span>平均单笔投注额</span><span class="old">新增指标</span></span></label>
+              <label class="chip" style="padding: 4px 10px; justify-content: flex-start; gap: 6px"><span class="grip">⋮⋮</span><input type="checkbox" style="accent-color: #d4202c; margin: 0"><span style="display: flex; flex-direction: column"><span>最大单笔投注额</span><span class="old">新增指标</span></span></label>
+              <label class="chip" style="padding: 4px 10px; justify-content: flex-start; gap: 6px"><span class="grip">⋮⋮</span><input type="checkbox" style="accent-color: #d4202c; margin: 0"><span style="display: flex; flex-direction: column"><span>最大单笔派彩额</span><span class="old">新增指标</span></span></label>
+              <label class="chip" style="padding: 4px 10px; justify-content: flex-start; gap: 6px"><span class="grip">⋮⋮</span><input type="checkbox" style="accent-color: #d4202c; margin: 0"><span style="display: flex; flex-direction: column"><span>GGR贡献占比</span><span class="old">新增指标</span></span></label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px">
+          <span class="chg">报表最后更新时间：2026-11-26 18:00:00（GMT+8）</span>
+          <div style="display: flex; gap: 16px; align-items: center; flex-wrap: wrap">
+            <span style="font-style: italic; color: #303133">交易总额：34,928.50(PHP)</span>
+            <span style="font-style: italic; color: #303133">输赢总额：773.60(PHP)</span>
+            <span style="display: flex; flex-direction: column; align-items: flex-end"><button class="btn btnr" type="button">导出全部结果（Excel）</button><span style="font-size: 11px; color: #d4202c; margin-top: 3px">点击后提示「导出任务已创建，请到【数据报表 › 报表下载】查看」，页面不转圈</span></span>
+          </div>
+        </div>
+        <div style="overflow-x: auto">
+          <table class="t">
+            <thead>
+              <tr>
+                <th>结算日期<span class="srt">⇅</span></th>
+                <th>一级分类<span class="srt">⇅</span></th>
+                <th>游戏供应商<span class="srt">⇅</span></th>
+                <th>产商游戏<span class="srt">⇅</span></th>
+                <th>会员数<span class="srt">⇅</span></th>
+                <th>游戏数<span class="srt">⇅</span></th>
+                <th>笔数<span class="srt">⇅</span></th>
+                <th>下注总额<span class="srt">⇅</span></th>
+                <th>有效投注总额<span class="srt">⇅</span></th>
+                <th>总派彩<span class="srt">⇅</span></th>
+                <th>总派彩(含JP)<span class="srt">⇅</span></th>
+                <th>总奖池<span class="srt">⇅</span></th>
+                <th>玩家输赢<span class="srt">⇅</span></th>
+                <th>玩家盈利率<span class="srt">⇅</span></th>
+                <th class="chg">GGR<span class="srt">⇅</span></th>
+                <th class="chg">RTP<span class="srt">⇅</span></th>
+                <th class="chg">投注额占比<span class="srt">⇅</span></th>
+                <th>详情</th>
+              </tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>2026-11-26</td><td>电子</td><td>JILI</td><td>JILI</td>
+                  <td>2</td><td>3</td><td><a href="detail.html">439</a></td>
+                  <td>34,822.50</td><td>34,822.50</td><td>35,602.10</td><td>35,602.10</td><td>0.00</td><td>779.60</td><td>2.24%</td>
+                  <td class="chg">-779.60</td><td class="chg">102.24%</td><td class="chg">99.70%</td>
+                  <td style="line-height: 22px"><a href="detail.html">详情</a><br><a href="#">奖池中奖报告</a><br><a href="#">导出</a></td>
+                </tr>
+              
+                <tr>
+                  <td>2026-11-26</td><td>电子</td><td>YGR</td><td>YGR</td>
+                  <td>1</td><td>1</td><td><a href="detail.html">5</a></td>
+                  <td>5.00</td><td>5.00</td><td>0.00</td><td>0.00</td><td>0.00</td><td>-5.00</td><td>-100.00%</td>
+                  <td class="chg">5.00</td><td class="chg">0.00%</td><td class="chg">0.01%</td>
+                  <td style="line-height: 22px"><a href="detail.html">详情</a><br><a href="#">奖池中奖报告</a><br><a href="#">导出</a></td>
+                </tr>
+              
+                <tr>
+                  <td>2026-11-26</td><td>真人</td><td>SA</td><td>SA</td>
+                  <td>1</td><td>1</td><td><a href="detail.html">2</a></td>
+                  <td>100.00</td><td>100.00</td><td>100.00</td><td>100.00</td><td>0.00</td><td>0.00</td><td>0.00%</td>
+                  <td class="chg">0.00</td><td class="chg">100.00%</td><td class="chg">0.29%</td>
+                  <td style="line-height: 22px"><a href="detail.html">详情</a><br><a href="#">奖池中奖报告</a><br><a href="#">导出</a></td>
+                </tr>
+              
+                <tr>
+                  <td>2026-11-26</td><td>电子</td><td>EVO</td><td>RedTiger</td>
+                  <td>1</td><td>1</td><td><a href="detail.html">1</a></td>
+                  <td>1.00</td><td>1.00</td><td>0.00</td><td>0.00</td><td>0.00</td><td>-1.00</td><td>-100.00%</td>
+                  <td class="chg">1.00</td><td class="chg">0.00%</td><td class="chg">0.00%</td>
+                  <td style="line-height: 22px"><a href="detail.html">详情</a><br><a href="#">奖池中奖报告</a><br><a href="#">导出</a></td>
+                </tr>
+              
+              <tr style="background: #fafafa">
+                <td>总计</td><td>-</td><td>-</td><td>-</td>
+                <td class="chg">4<span class="note" style="font-size: 10px">按会员去重（原 5，为各行相加）</span></td>
+                <td>6</td><td>447</td><td>34,928.50</td><td>34,928.50</td><td>35,702.10</td><td>35,702.10</td><td>0.00</td><td>773.60</td>
+                <td class="chg">2.21%<span class="note" style="font-size: 10px">原：空白</span></td>
+                <td class="chg">-773.60</td>
+                <td class="chg">102.21%<span class="note" style="font-size: 10px">整体重新计算</span></td>
+                <td class="chg">100.00%</td>
+                <td></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div style="display: flex; justify-content: flex-end; align-items: center; gap: 14px; margin-top: 16px; color: #606266">
+          <span>Total 4</span>
+          <div class="sel chgbox" style="min-width: 110px"><span class="chg">20 条/页</span><span class="chg">▾</span></div>
+          <span>‹</span><span style="color: #0f6e62; font-weight: 600">1</span><span>›</span>
+        </div>
+      </section>
+
+      <section class="card chgbox" style="border-color: #d4202c; background: #fffafa">
+        <h2 class="ttl chg">界面上看不到的变更</h2>
+        <ul class="chg" style="margin: 0; padding-left: 18px; line-height: 24px">
+          <li>分页与排序由后端处理：每次只向后端取当前页的数据；点表头时对全部结果排序，不只排当前页（现状：后端一次返回全部行，前端每页切 10 条，无排序）</li>
+          <li>点「笔数」或「详情」进入明细时，带上当前行的维度值（日期、分类、供应商、产商、游戏、会员）；现状「详情」带的是顶部筛选条件</li>
+          <li>导出全部：与当前条件、字段、排序一致，沿用现有【报表下载】的异步导出及文件命名规则；超过单文件上限时，后台自动拆分为多个任务，报表名称显示为「三方游戏报表(1)」「三方游戏报表(2)」…（上限待与技术确认）</li>
+          <li>记忆功能（替代需求中的「查询模板」）：按账号存在后端，换电脑、换浏览器也能恢复；记住查询条件、统计维度、数据指标及顺序、排序方式。时间范围：上次用快捷按钮（如「本月」）则下次仍为该快捷项并按当天推算；上次手动选的具体日期则恢复为默认「今日」</li>
+          <li>权限：会员级数据、注单明细、数据导出 分别独立配置</li>
+          <li>分钟级、会员级组合查询限制最大时间跨度（具体天数待定）</li>
+          <li>取消、退款、回滚、补单、结算修正后报表同步更新；派彩、GGR、RTP 由后端统一计算</li>
+          <li>不同供应商下的同名游戏按「供应商ID + Game ID」区分</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+</div>
+
+</body>
+</html>
