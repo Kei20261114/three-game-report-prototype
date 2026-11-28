@@ -20,7 +20,7 @@ a{color:#0f6e62;text-decoration:none}a:hover{color:#0a5148;text-decoration:under
 .switch .knob:after{content:"";position:absolute;width:14px;height:14px;border-radius:50%;background:#fff;top:2px;left:2px;transition:.2s}
 .switch input:checked+.knob{background:#e5484d}
 .switch input:checked+.knob:after{left:18px}
-.layout{display:flex;min-height:calc(100vh - 86px)}
+.layout{display:flex;min-height:calc(100vh - 116px)}
 .menu{width:200px;flex:none;background:#fff;border-right:1px solid #e4e7ed;padding:8px 0}
 .menu .grp{padding:11px 18px;font-weight:600;color:#303133}
 .menu .it{padding:9px 30px;color:#606266}
@@ -115,17 +115,18 @@ body.marks .chgb .ms-btn{border-color:#d4202c}
 body.marks th.chg .ic{color:#d4202c}
 body.marks .ic{color:#d4202c}
 .note{font-size:11px;color:#d4202c;margin-top:3px}
-.legend{border:1px solid #f3c7ca;background:#fffafa}
-.legend span{margin-right:18px}
+.demo{background:#fff8e1;border-bottom:1px dashed #e0b84c;color:#6b5300;font-size:12px;padding:6px 18px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.demo a{color:#6b5300;text-decoration:underline}
+.dsw{background:rgba(0,0,0,.06)}
 body.marks .tot em{color:#303133}
 .hidchg li{margin:4px 0}
 </style>
 </head>
 <body class="marks">
+<div class="demo"><b>演示用</b>（非后台界面）：<label class="switch dsw"><input type="checkbox" id="markSw" checked><span class="knob"></span><span>标记改动（红色 = 新增 / 变更）</span></label><span>数据为模拟数据</span><a href="https://wiki.bbops.ph/pages/viewpage.action?pageId=56689717" target="_blank">PRD：三方游戏报表(新) 改版</a></div>
 <div class="topbar">
   <div><b>当前时间: <span id="clock"></span> +08:00</b><span class="badge">QA环境</span></div>
   <div style="display:flex;align-items:center;gap:18px">
-    <label class="switch" title="打开后，新增/变更的内容显示为红色，并显示改动说明"><input type="checkbox" id="markSw" checked><span class="knob"></span><span>标记改动</span></label>
     <span>简体中文</span><span>cs_kei</span>
   </div>
 </div>
@@ -143,11 +144,6 @@ body.marks .tot em{color:#303133}
     <div class="tabsbar"><span id="tabR" class="on">三方游戏报表(新)</span><span id="tabD" style="display:none">第三方对局明细查询</span></div>
 
     <section id="vReport">
-      <div class="card legend mk">
-        <b>原型说明</b>：<span>本原型可完整操作，数据为模拟数据（选项取自 QA 后台真实配置）。</span>
-        <span>黑色 = 现有不变</span><span class="chg">红色 = 新增 / 变更</span><span class="chg">金额统一 2 位小数；分母为 0 显示「—」</span>
-        <span>右上角「标记改动」可关闭标记，查看最终形态。</span>
-      </div>
 
       <div class="card">
         <div class="row" id="fRow1"></div>
@@ -155,9 +151,7 @@ body.marks .tot em{color:#303133}
         <div class="row" style="margin-top:10px;align-items:flex-start" id="fRow3"></div>
         <div class="row" style="margin-top:12px;justify-content:space-between;align-items:center">
           <div class="seg" id="quick"></div>
-          <span class="mk chg" style="font-size:12px">筛选条件与结果展示设置按账号自动记忆，下次进入自动恢复；点「重置」恢复默认</span>
         </div>
-        <div class="mk chg" style="font-size:12px;margin-top:8px">规则：不同条件之间为「且」，同一条件内多选为「或」；分类 → 平台 → 产商 → 游戏名称 联动</div>
       </div>
 
       <div class="card chgb" id="cfgCard">
@@ -166,7 +160,6 @@ body.marks .tot em{color:#303133}
           <div class="row"><span class="cfg-l chg">时间粒度</span><div class="chips" id="granChips"></div></div>
           <div class="row"><span class="cfg-l chg">统计维度</span><div class="chips" id="dimChips"></div></div>
           <div class="row"><span class="cfg-l chg">数据指标</span><div class="chips" id="metChips"></div></div>
-          <div class="hint">点击勾选 / 取消；按住 ⋮⋮ 拖动可调整列的顺序。修改后表格立即刷新。</div>
         </div>
       </div>
 
@@ -181,18 +174,6 @@ body.marks .tot em{color:#303133}
         </div>
         <div class="tw" id="tblWrap"></div>
         <div class="pager" id="pager"></div>
-      </div>
-
-      <div class="card mk chgb" style="background:#fffafa">
-        <b class="chg">界面上看不到的变更</b>
-        <ul class="chg hidchg" style="margin:8px 0 0;padding-left:18px;font-size:12px">
-          <li>分页与排序由后端处理：每次只取当前页数据；点表头对全部结果排序，不只排当前页（现状：后端一次返回全部行，前端每页切 10 条，无排序）</li>
-          <li>点「笔数」或「详情」进入明细时，带上当前行的维度值（时间、分类、平台、产商、游戏、会员、等级）及当前筛选条件；现状「详情」带的是顶部筛选条件</li>
-          <li>导出全部：与当前条件、字段、排序一致；沿用现有【报表下载】的异步导出及文件命名规则；超过单文件上限时后台自动拆分为多个任务，报表名称显示为「三方游戏报表(1)」「三方游戏报表(2)」…（上限待与技术确认）</li>
-          <li>记忆功能：按账号存在后端；记住查询条件、统计维度、数据指标及顺序、排序方式。时间范围：上次用快捷按钮则下次沿用并按当天推算；上次手动选日期则恢复为「今日」</li>
-          <li>合计行：会员数、Jackpot 中奖人数按会员去重；RTP、盈利率、占比等比率按整体重新计算，不取各行平均</li>
-          <li>按结算时间统计时只统计已结算订单；会员等级沿用现有会员等级逻辑；权限：会员级数据、注单明细、数据导出分别独立配置；分钟级、会员级组合查询限制最大时间跨度（天数待定）</li>
-        </ul>
       </div>
     </section>
 
@@ -376,7 +357,7 @@ let APPLIED=null;let PAGE=1;
 
 /* ========== report: filter UI ========== */
 const r1=$('#fRow1'),r2=$('#fRow2');
-function box(parent,noteTxt,chg){const d=document.createElement('div');d.className='fld';const inner=document.createElement('div');d.appendChild(inner);if(noteTxt){const n=document.createElement('div');n.className='note mk';n.textContent=noteTxt;d.appendChild(n);}parent.appendChild(d);if(chg)d.classList.add('chgb');return inner;}
+function box(parent,noteTxt,chg){const d=document.createElement('div');d.className='fld';const inner=document.createElement('div');d.appendChild(inner);parent.appendChild(d);if(chg)d.classList.add('chgb');return inner;}
 function catOpts(){return CATS.map(c=>({v:c.v,l:c.l}));}
 function ftOpts(){const cs=msCat.get();let L=FIRMTYPES;if(cs.length){const s=new Set();cs.forEach(c=>(PLAT_CAT[c]||[]).forEach(x=>s.add(x)));L=FIRMTYPES.filter(x=>s.has(x));}return L.map(x=>({v:x,l:x}));}
 function fcOpts(){const fts=msFt.get().length?msFt.get():ftOpts().map(x=>x.v);const o=[];fts.forEach(ft=>(FIRMCODES[ft]||[]).forEach(([k,l])=>o.push({v:k,l:k,sub:l!==k?l:'',grp:fts.length>1?ft:null})));return o;}
@@ -468,7 +449,7 @@ function sortRows(){if(!RESULT)return;const{key,dir}=ST.s;const rows=RESULT.rows
 /* ========== report render ========== */
 function timeLabel(){const tt=APPLIED.timeType==='settle'?'结算':'下注';return{month:tt+'月份',week:tt+'周',day:tt+'日期',hour:tt+'小时',minute:tt+'分钟'}[ST.c.gran];}
 function fmtM(k,v){if(v===null||v===undefined)return '—';if(MONEY.has(k))return money(v);if(PCTM.has(k))return pct(v);return intf(v);}
-function th(key,label,chg,tip){const s=ST.s;const on=s.key===key;const ic=on?(s.dir==='asc'?'▲':'▼'):'⇅';return `<th class="s${chg?' chg':''}" data-k="${key}" title="${esc(tip||'点击排序')}">${esc(label)}<span class="ic${on?' a':''}">${ic}</span></th>`;}
+function th(key,label,chg,tip){const s=ST.s;const on=s.key===key;const ic=on?(s.dir==='asc'?'▲':'▼'):'⇅';return `<th class="s${chg?' chg':''}" data-k="${key}">${esc(label)}<span class="ic${on?' a':''}">${ic}</span></th>`;}
 function renderTable(){
   const w=$('#tblWrap');if(!RESULT){w.innerHTML='';return;}
   const{dims,rows,T}=RESULT;const mets=ST.c.metOrder.filter(m=>ST.c.mets.includes(m));
@@ -478,7 +459,7 @@ function renderTable(){
   for(const d of dims){h+=th('d:'+d,DIMS[d].l,DIMS[d].n);if(d==='mid')h+=th('mname','会员名',1);}
   for(const m of mets)h+=th(m,METL[m][1],METL[m][2],METL[m][3]);
   h+='<th>详情</th></tr></thead><tbody>';
-  if(!rows.length){h+=`<tr><td colspan="99" class="empty-r">暂无数据（可调整查询条件或时间范围后重新搜索）</td></tr>`;}
+  if(!rows.length){h+=`<tr><td colspan="99" class="empty-r">暂无数据</td></tr>`;}
   const start=(PAGE-1)*ST.s.size;const pg=rows.slice(start,start+ST.s.size);
   pg.forEach((r,i)=>{h+='<tr>';if(ST.c.gran!=='none')h+=`<td>${esc(r.b.k)}</td>`;
     dims.forEach((d,j)=>{h+=`<td${DIMS[d].n?' class="chg"':''}>${esc(r.vals[j])}</td>`;if(d==='mid')h+=`<td class="chg">${esc(r.mname)}</td>`;});
@@ -488,7 +469,7 @@ function renderTable(){
     h+=`<td class="ops-c"><span class="lk" data-r="${start+i}">详情</span><br><span class="tx">奖池中奖报告</span><br><span class="tx">导出</span></td></tr>`;});
   if(rows.length&&(ST.c.gran!=='none'||dims.length)){h+='<tr class="sum">';if(ST.c.gran!=='none')h+='<td>总计</td>';
     dims.forEach((d,j)=>{h+=`<td>${!j&&ST.c.gran==='none'?'总计':'-'}</td>`;if(d==='mid')h+='<td>-</td>';});
-    for(const m of mets){const chg=METL[m][2]||m==='users'||m==='pm';h+=`<td class="${chg?'chg':''}" ${m==='users'?'title="按会员去重"':''}>${fmtM(m,T[m])}</td>`;}
+    for(const m of mets){const chg=METL[m][2]||m==='users'||m==='pm';h+=`<td class="${chg?'chg':''}">${fmtM(m,T[m])}</td>`;}
     h+='<td></td></tr>';}
   h+='</tbody></table>';
   w.innerHTML=h;
@@ -511,9 +492,9 @@ $('#pager').addEventListener('change',e=>{if(e.target.id==='pgSize'){ST.s.size=+
 /* ========== config panel ========== */
 function renderCfg(){
   const c=ST.c;
-  $('#granChips').innerHTML=GRANS.map(([k,l])=>`<span class="chip chg${c.gran===k?' on':''}" data-g="${k}">${c.gran===k?'●':'○'} ${l}</span>`).join('')+'<span class="hint" style="align-self:center">单选；默认「日」与现有一致</span>';
-  $('#dimChips').innerHTML=c.dimOrder.map(d=>`<span class="chip chg${c.dims.includes(d)?' on':''}" draggable="true" data-d="${d}"><span class="g">⋮⋮</span>${c.dims.includes(d)?'☑':'☐'} ${DIMS[d].l}${DIMS[d].req?` <small class="mk">需求中称：${DIMS[d].req}</small>`:''}${d==='mid'?' <small>（同时显示会员名）</small>':''}</span>`).join('');
-  $('#metChips').innerHTML=c.metOrder.map(m=>{const x=METL[m];return `<span class="chip chg${c.mets.includes(m)?' on':''}" draggable="true" data-m="${m}" title="${esc(x[3])}"><span class="g">⋮⋮</span>${c.mets.includes(m)?'☑':'☐'} ${esc(x[1])}${x[3]&&!x[2]?` <small class="mk">${esc(x[3])}</small>`:''}</span>`;}).join('');
+  $('#granChips').innerHTML=GRANS.map(([k,l])=>`<span class="chip chg${c.gran===k?' on':''}" data-g="${k}">${c.gran===k?'●':'○'} ${l}</span>`).join('');
+  $('#dimChips').innerHTML=c.dimOrder.map(d=>`<span class="chip chg${c.dims.includes(d)?' on':''}" draggable="true" data-d="${d}"><span class="g">⋮⋮</span>${c.dims.includes(d)?'☑':'☐'} ${DIMS[d].l}</span>`).join('');
+  $('#metChips').innerHTML=c.metOrder.map(m=>{const x=METL[m];return `<span class="chip chg${c.mets.includes(m)?' on':''}" draggable="true" data-m="${m}"><span class="g">⋮⋮</span>${c.mets.includes(m)?'☑':'☐'} ${esc(x[1])}</span>`;}).join('');
   const dl=c.dimOrder.filter(d=>c.dims.includes(d)).map(d=>DIMS[d].l);
   $('#cfgSum').textContent=`— ${GRANS.find(g=>g[0]===c.gran)[1]}${dl.length?' / '+dl.join(' + '):''}，${c.mets.length} 个指标`;
   $('#cfgBody').style.display=c.open?'flex':'none';$('#cfgArrow').textContent=c.open?'收起 ▲':'展开 ▼';
@@ -586,7 +567,8 @@ function renderDetailFilters(){const d=DST;
   $('#dBack').onclick=()=>showView('report');
   renderCarry();}
 function renderCarry(){const d=DST;const c=$('#dCarry');
-  c.innerHTML=`<span class="chg" style="font-size:12px">已从报表行带入的条件：</span>`+(d.carry.length?d.carry.map((x,i)=>`<span class="pill chg chgb">${esc(x.l)} <b data-i="${i}" title="移除此条件">×</b></span>`).join(''):'<span class="hint">（行条件已填入上方筛选框）</span>')+`<span class="mk note" style="flex-basis:100%">现状：「详情」只带日期和顶部筛选的平台；改版后带上当前行的全部维度值及报表筛选条件。上方筛选框无法表达的多选条件以标签显示，可点 × 移除。</span>`;
+  c.style.display=d.carry.length?'':'none';
+  c.innerHTML=`<span class="chg" style="font-size:12px">已从报表行带入的条件：</span>`+d.carry.map((x,i)=>`<span class="pill chg chgb">${esc(x.l)} <b data-i="${i}">×</b></span>`).join('');
   c.querySelectorAll('b[data-i]').forEach(b=>b.onclick=()=>{d.carry.splice(+b.dataset.i,1);renderCarry();DPAGE=1;runDetail();});}
 function readDetail(){const d=DST;d.member=$('#dMem').value.trim();d.cat=$('#dCat').value;d.ft=$('#dFt').value;d.game=$('#dGame').value.trim();d.fc=$('#dFc').value;d.device=$('#dDev').value;d.flag=$('#dFlag').value;
   d.start=fromInput($('#dS').value);d.end=fromInput($('#dE').value);d.orderNo=$('#dNo').value.trim();d.channel=$('#dCh').value;d.outlet=$('#dOut').value;d.plat=$('#dPlat').value;}
@@ -606,7 +588,7 @@ function dMatch(o,d){const tt=d.timeType==='settle'?o.st:o.t;
 let DROWS=[];
 function runDetail(){const d=DST;DROWS=ORDERS.filter(o=>dMatch(o,d));
   let bet=0,valid=0,pay=0,jp=0,jpc=0,net=0;DROWS.forEach(o=>{bet+=o.bet;valid+=o.valid;pay+=o.pay;jp+=o.jp;jpc+=o.jpc;if(o.flag==='1')net+=o.pay+o.jp-o.bet;});
-  $('#dSum').innerHTML=`<span>下注金额：${money(bet)}</span><span>有效下注总金额：${money(valid)}</span><span>总派彩：${money(pay+jp)}</span><span>总奖池奖励：${money(jp)}</span><span>奖池贡献：${money(jpc)}</span><span>总盈亏：${money(net)}</span><span>总毛利：${money(-net)}</span><span class="mk chg">（金额改为 2 位小数；修正原「总毛利」与「总盈亏」相差 0.001 的精度问题）</span>`;
+  $('#dSum').innerHTML=`<span>下注金额：${money(bet)}</span><span>有效下注总金额：${money(valid)}</span><span>总派彩：${money(pay+jp)}</span><span>总奖池奖励：${money(jp)}</span><span>奖池贡献：${money(jpc)}</span><span>总盈亏：${money(net)}</span><span>总毛利：${money(-net)}</span>`;
   renderDTable();}
 function renderDTable(){const cols=['<th class="chg">会员ID</th>','<th>账号</th>','<th>订单号</th>','<th class="chg">Round ID</th>','<th>订单时间</th>','<th>结算状态</th>','<th>结算时间</th>','<th>游戏ID</th>','<th>游戏厂商</th>','<th>游戏供应商</th>','<th>三方用户名</th>','<th>下注金额</th>','<th>有效投注额</th>','<th>GAP</th>','<th>总盈亏</th>','<th>派彩金额</th>','<th>总派彩(含JP)</th>','<th>平台名称</th>','<th>渠道类型</th>','<th>投注站代码</th>','<th>所属投注站</th>','<th>投注设备</th>','<th>总持量</th>','<th>总毛利</th>','<th>奖池派彩</th>','<th>奖池贡献</th>','<th>操作</th>'];
   let h='<table class="t"><thead><tr>'+cols.join('')+'</tr></thead><tbody>';
