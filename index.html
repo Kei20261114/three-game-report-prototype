@@ -166,7 +166,7 @@ body.marks .tot em{color:#303133}
       </div>
 
       <div class="card chgb" id="cfgCard">
-        <div class="cfg-h" id="cfgToggle"><h3 class="chg">结果展示 <span class="hint mk" id="cfgSum"></span></h3><span class="hint" id="cfgArrow">收起 ▲</span></div>
+        <div class="cfg-h" id="cfgToggle"><h3 class="chg">结果展示</h3><span class="hint" id="cfgArrow">收起 ▲</span></div>
         <div id="cfgBody" style="margin-top:12px;display:flex;flex-direction:column;gap:12px">
           <div class="row"><span class="cfg-l chg">时间粒度</span><div class="chips" id="granChips"></div></div>
           <div class="row"><span class="cfg-l chg">统计维度</span><div class="chips" id="dimChips"></div></div>
@@ -408,11 +408,24 @@ const ttBox=box(r2,'新增「时间类型」',1);ttBox.innerHTML='<select class=
 const QK=[['today','今日报表'],['yesterday','昨日报表'],['week','本周报表'],['month','本月报表'],['lastMonth','上月报表']];
 $('#quick').innerHTML=QK.map(([k,l])=>`<button class="btn" data-q="${k}">${l}</button>`).join('');
 function syncQuickUI(){document.querySelectorAll('#quick .btn').forEach(b=>b.classList.toggle('on',b.dataset.q===ST.f.quick));}
-$('#quick').onclick=e=>{const q=e.target.dataset&&e.target.dataset.q;if(!q)return;const r=quickRange(q);ST.f.quick=q;$('#tStart').value=toInput(r[0]);$('#tEnd').value=toInput(r[1]);syncQuickUI();doSearch();};
-['tStart','tEnd'].forEach(id=>$('#'+id).addEventListener('change',()=>{ST.f.quick=null;syncQuickUI();}));
+$('#quick').onclick=e=>{const q=e.target.dataset&&e.target.dataset.q;if(!q)return;const r=quickRange(q);ST.f.quick=q;$('#tStart').value=toInput(r[0]);$('#tEnd').value=toInput(r[1]);rangeLimits();syncQuickUI();doSearch();};
+const SPAN=30*DAY;/* 时间范围最大 31 天：以起始日期往前 / 往后各 30 天 */
+function rangeLimits(){const tS=$('#tStart'),tE=$('#tEnd');const lastMin=TODAY0+DAY-60e3;
+  let s=fromInput(tS.value),e=fromInput(tE.value);
+  tS.max=toInput(e!=null?Math.min(e,lastMin):lastMin);tS.min=e!=null?toInput(dayStart(e)-SPAN):'';
+  tE.min=s!=null?toInput(s):'';tE.max=toInput(s!=null?Math.min(dayStart(s)+SPAN+DAY-60e3,lastMin):lastMin);}
+function clampRange(changed){const tS=$('#tStart'),tE=$('#tEnd');const lastMin=TODAY0+DAY-60e3;
+  let s=fromInput(tS.value),e=fromInput(tE.value);
+  if(s!=null&&s>lastMin){s=dayStart(lastMin);tS.value=toInput(s);}
+  if(e!=null&&e>lastMin){e=lastMin;tE.value=toInput(e);}
+  if(s!=null&&e!=null){
+    if(changed==='tStart'&&e>dayStart(s)+SPAN+DAY-60e3)tE.value=toInput(Math.min(dayStart(s)+SPAN+DAY-60e3,lastMin));
+    if(changed==='tEnd'&&s<dayStart(e)-SPAN)tS.value=toInput(dayStart(e)-SPAN);}
+  rangeLimits();}
+['tStart','tEnd'].forEach(id=>$('#'+id).addEventListener('change',()=>{clampRange(id);ST.f.quick=null;syncQuickUI();}));
 
 function loadFilterUI(){const f=ST.f;msChan.set(f.channels);msOut.set(f.outlets);msCat.set(f.cats);msFt.set(f.fts);msFc.set(f.fcs);msGame.set(f.games);msFlag.set(f.flags);msLvl.set(f.levels);
-  $('#fMem').value=f.members||'';$('#fTT').value=f.timeType;$('#fTest').checked=!!f.test;$('#tStart').value=toInput(f.start);$('#tEnd').value=toInput(f.end);syncQuickUI();}
+  $('#fMem').value=f.members||'';$('#fTT').value=f.timeType;$('#fTest').checked=!!f.test;$('#tStart').value=toInput(f.start);$('#tEnd').value=toInput(f.end);rangeLimits();syncQuickUI();}
 function readFilterUI(){const f=ST.f;f.channels=msChan.get();f.outlets=msOut.get();f.cats=msCat.get();f.fts=msFt.get();f.fcs=msFc.get();f.games=msGame.get();f.flags=msFlag.get();f.levels=msLvl.get();
   f.members=$('#fMem').value.trim();f.timeType=$('#fTT').value;f.test=$('#fTest').checked;f.start=fromInput($('#tStart').value);f.end=fromInput($('#tEnd').value);}
 function save(){store.set(KEY,{f:ST.f,c:ST.c,s:ST.s});}
@@ -520,7 +533,6 @@ function renderCfg(){
   $('#dimChips').innerHTML=c.dimOrder.map(d=>`<span class="chip chg${c.dims.includes(d)?' on':''}" draggable="true" data-d="${d}"><span class="g">⋮⋮</span>${c.dims.includes(d)?'☑':'☐'} ${DIMS[d].l}${DIMS[d].req?` <small class="mk">需求中称：${DIMS[d].req}</small>`:''}${d==='mid'?' <small class="mk">（同时显示会员名）</small>':''}</span>`).join('');
   $('#metChips').innerHTML=c.metOrder.map(m=>{const x=METL[m];return `<span class="chip chg${c.mets.includes(m)?' on':''}" draggable="true" data-m="${m}" data-tip="${esc(x[3])}"><span class="g">⋮⋮</span>${c.mets.includes(m)?'☑':'☐'} ${esc(x[1])}${x[3]&&!x[2]?` <small class="mk">${esc(x[3])}</small>`:''}</span>`;}).join('');
   const dl=c.dimOrder.filter(d=>c.dims.includes(d)).map(d=>DIMS[d].l);
-  $('#cfgSum').textContent=`— ${GRANS.find(g=>g[0]===c.gran)[1]}${dl.length?' / '+dl.join(' + '):''}，${c.mets.length} 个指标`;
   $('#cfgBody').style.display=c.open?'flex':'none';$('#cfgArrow').textContent=c.open?'收起 ▲':'展开 ▼';
 }
 $('#cfgToggle').onclick=()=>{ST.c.open=!ST.c.open;renderCfg();save();};
